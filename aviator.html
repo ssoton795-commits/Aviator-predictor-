@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daman Aviator Live Prediction Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .prediction-box {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: inline-block;
+      text-align: left;
+      min-width: 250px;
+    }
+    .prediction {
+      margin: 5px 0;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .red { background: #e74c3c; }
+    .yellow { background: #f39c12; }
+    .green { background: #27ae60; }
+  </style>
+</head>
+<body>
+
+<h1>Daman Aviator Live Prediction Tool</h1>
+<p>Enter number of rounds and click predict to see simulated Aviator results.</p>
+
+<input type="number" id="num_rounds" placeholder="Enter number of rounds">
+<button type="button" id="predict_button">Predict</button>
+
+<div id="predictions" class="prediction-box"></div>
+
+<script>
+function predict(num_rounds) {
+  let predictions = [];
+  for (let i = 1; i <= num_rounds; i++) {
+    // মাল্টিপ্লায়ার তৈরি
+    let multiplier = (Math.random() * 10).toFixed(2);
+    if (Math.random() < 0.05) { // 5% chance এ বড় রাউন্ড
+      multiplier = (10 + Math.random() * 40).toFixed(2);
+    }
+
+    // রঙ নির্ধারণ
+    let colorClass = "red";
+    if (multiplier >= 2 && multiplier < 10) {
+      colorClass = "yellow";
+    } else if (multiplier >= 10) {
+      colorClass = "green";
+    }
+
+    predictions.push({round: i, value: multiplier, color: colorClass});
+  }
+  return predictions;
+}
+
+document.getElementById("predict_button").addEventListener("click", function() {
+  let num_rounds = document.getElementById("num_rounds").value;
+  if (num_rounds <= 0) {
+    alert("Please enter a valid number of rounds!");
+    return;
+  }
+  let predictions = predict(num_rounds);
+
+  let predictions_html = "";
+  for (let i = 0; i < predictions.length; i++) {
+    predictions_html += `<p class="prediction ${predictions[i].color}">Round ${predictions[i].round}: ${predictions[i].value}x</p>`;
+  }
+
+  document.getElementById("predictions").innerHTML = predictions_html;
+});
+</script>
+
+</body>
+</html>
